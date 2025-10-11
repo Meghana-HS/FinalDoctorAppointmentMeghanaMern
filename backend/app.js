@@ -40,7 +40,7 @@ app.use(
 app.use("/api/v1/message", messageRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/appointment", appointmentRouter);
- // ✅ now available at /api/v1/stats
+ 
 
 // ✅ Connect to DB
 dbConnection();
