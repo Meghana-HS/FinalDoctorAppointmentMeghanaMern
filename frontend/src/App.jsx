@@ -13,19 +13,16 @@ import axios from "axios";
 import { Context } from "./main";
 import Login from "./Pages/Login";
 import API_BASE from "./config";
+
 const App = () => {
-  const { isAuthenticated, setIsAuthenticated, setUser } =
-    useContext(Context);
+  const { isAuthenticated, setIsAuthenticated, setUser } = useContext(Context);
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const response = await axios.get(
-          `${API_BASE}/message/send`,
-          {
-            withCredentials: true,
-          }
-        );
+        const response = await axios.get(`${API_BASE}/user/patient/me`, {
+          withCredentials: true,
+        });
         setIsAuthenticated(true);
         setUser(response.data.user);
       } catch (error) {
@@ -34,7 +31,7 @@ const App = () => {
       }
     };
     fetchUser();
-  }, [isAuthenticated]);
+  }, []); // ✅ Only once on mount
 
   return (
     <>
